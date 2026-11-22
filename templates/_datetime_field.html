@@ -1,0 +1,25 @@
+{% macro datetime_field(name, value='', required=True) -%}
+<div class="dt-field">
+  <input name="{{ name }}" type="text" value="{{ value or '' }}" placeholder="YYYY-MM-DD HH:MM"
+         pattern="\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}" title="Example: 2026-12-31 19:30" autocomplete="off" {{ 'required' if required }}>
+  <input type="datetime-local" class="dt-picker" tabindex="-1" aria-hidden="true">
+  <button type="button" class="btn sm dt-btn" title="Pick date and time">📅</button>
+</div>
+<style>
+  .dt-field { position: relative; display: flex; gap: .4rem; align-items: center; }
+  .dt-field input[type=text] { flex: 1; }
+  .dt-field .dt-picker { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; color-scheme: dark; }
+  .dt-field .dt-picker.show { position: static; width: auto; height: auto; opacity: 1; pointer-events: auto; }
+</style>
+<script>
+  (function () {
+    var box = document.currentScript.previousElementSibling.previousElementSibling;
+    var text = box.querySelector('input[type=text]'), picker = box.querySelector('.dt-picker');
+    box.querySelector('.dt-btn').addEventListener('click', function () {
+      if (/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}$/.test(text.value)) picker.value = text.value.replace(' ', 'T');
+      try { picker.showPicker(); } catch (e) { picker.classList.add('show'); picker.focus(); }
+    });
+    picker.addEventListener('change', function () { if (picker.value) text.value = picker.value.replace('T', ' '); });
+  })();
+</script>
+{%- endmacro %}

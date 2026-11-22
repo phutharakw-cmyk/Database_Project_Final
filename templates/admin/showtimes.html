@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_datetime_field.html" import datetime_field %}
 {% from "_macros.html" import confirm_form %}
 {% block title %}Admin · Showtimes{% endblock %}
 {% block content %}
@@ -12,7 +13,7 @@
       <div class="field"><label>Movie</label>
         <select name="movie_id" required>{% for m in movies %}<option value="{{ m.movie_id }}" {{ 'selected' if m.movie_id == preselect }}>{{ m.title }}</option>{% endfor %}</select></div>
       <div class="field"><label>Hall</label><select name="hall">{% for h in halls %}<option>{{ h }}</option>{% endfor %}</select></div>
-      <div class="field"><label>Start time</label><input name="start_time" type="datetime-local" required></div>
+      <div class="field"><label>Start time</label>{{ datetime_field('start_time') }}</div>
       <div class="field"><label>Price (฿)</label><input name="price" type="number" step="0.01" min="0" value="200" required></div>
     </div>
     <button class="btn primary" type="submit">Create showtime</button>
