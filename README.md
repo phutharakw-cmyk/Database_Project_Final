@@ -6,7 +6,7 @@ A cinema booking **web application** with a **hybrid database**: customers brows
 - **MongoDB** stores flexible, fast-changing documents: `carts`, `reviews`, `watchlists`, `notifications` (4 collections)
 - Everything runs **locally**: local MySQL + MongoDB (Docker), posters and avatars saved on the app server disk, **no external APIs or CDNs**
 
-> 🎥 **Presentation video:** _add YouTube / Drive link here_  
+> 🎥 **Presentation video:** https://youtu.be/Gu_gQrpLYy4
 > 📑 **Slides:** _add link here_
 
 ---
